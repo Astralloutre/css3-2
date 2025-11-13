@@ -1,0 +1,226 @@
+* {
+  box-sizing: border-box;
+}
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 50px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+h2 {
+  margin-top: 0;
+  text-align: center;
+}
+/* === MENU FIXE === */
+.menu {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  height: 24px;
+  width: 70px;
+  background-color: black;
+  color: white;
+  border-radius: 20px;
+  text-align: center;
+  transition: 3s;
+}
+.menu:hover {
+  height: 900px;
+  transform: translate(0px);
+}
+/* === BLOCS GÉNÉRAUX === */
+.bloc {
+  margin-top: 20px;
+  position: relative;
+  background-color: rgba(128, 128, 128, 0.6);
+  border: 1px solid #000;
+  padding: 15px;
+  min-height: 250px;
+  border-radius: 10px;
+  text-align: center;
+  color: black;
+  overflow: hidden;
+}
+/* === 1. CARRÉ QUI TOURNE === */
+#carre {
+  width: 80px;
+  height: 80px;
+  background-color: rgb(255, 0, 0);
+  margin: 20px auto;
+  animation: rotation 2s 1s infinite alternate;
+}
+
+@keyframes rotation {
+  from {
+    background-color: red;
+    transform: rotate(0deg);
+  }
+  to {
+    background-color: rgb(0, 255, 38);
+    transform: rotate(360deg);
+  }
+}
+/* Ajout d'un padding au titre */
+.bloc:nth-child(2) > h2 {
+  padding-top: 20px;
+}
+
+/* === CUBES ANIMÉS === */
+.cube {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  border: 1px solid black;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  animation:
+    moveAround 8s linear infinite,
+    spinAndColor 1.5s linear infinite;
+}
+
+/* === DÉCALAGE ENTRE LES CUBES === */
+.cube:nth-child(1) { animation-delay: 0s, 0s; }
+.cube:nth-child(2) { animation-delay: -1.33s, -0.3s; }
+.cube:nth-child(3) { animation-delay: -2.66s, -0.6s; }
+.cube:nth-child(4) { animation-delay: -4s, -0.9s; }
+.cube:nth-child(5) { animation-delay: -5.33s, -1.2s; }
+.cube:nth-child(6) { animation-delay: -6.66s, -1.5s; }
+
+/* === ANIMATION ROTATION + COULEUR === */
+@keyframes spinAndColor {
+  0% {
+    background-color: rgba(255, 0, 0, 0.666);
+    transform: rotate(0deg);
+  }
+  20% {
+    background-color: rgba(255, 166, 0, 0.666);
+    transform: rotate(72deg);
+  }
+  40% {
+    background-color: rgba(0, 128, 0, 0.666);
+    transform: rotate(144deg);
+  }
+  60% {
+    background-color: rgba(0, 0, 255, 0.666);
+    transform: rotate(216deg);
+  }
+  80% {
+    background-color: rgba(238, 130, 238, 0.666);
+    transform: rotate(288deg);
+  }
+  100% {
+    background-color: rgba(255, 0, 0, 0.666);
+    transform: rotate(360deg);
+  }
+}
+/* === Animation de déplacement autour du cadre à l'intérieur === */
+
+@keyframes moveAround {
+  0% {
+    top: 0;
+    left: 0;
+    animation-timing-function: ease-in;
+  }
+  20% {
+    top: 0;
+    left: calc(100% - 20px);
+    animation-timing-function: ease-out;
+  }
+  25% {
+    top: 10%;
+    left: calc(100% - 20px);
+    animation-timing-function: ease-in;
+  }
+  45% {
+    top: calc(100% - 20px);
+    left: calc(100% - 20px);
+    animation-timing-function: ease-out;
+  }
+  50% {
+    top: calc(100% - 20px);
+    left: 80%;
+  }
+  70% {
+    top: calc(100% - 20px);
+    left: 0;
+    animation-timing-function: ease-in;
+  }
+  75% {
+    top: 80%;
+    left: 0;
+  }
+  95% {
+    top: 0;
+    left: 0;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    top: 0;
+    left: 0;
+  }
+}
+/* === 3. BALLE QUI REBONDIT === */
+#tube {
+  position: relative;
+  width: 30px;
+  height: 200px;
+  margin: 20px auto 0;
+  border: 2px solid rgb(0, 0, 255);
+  border-radius: 10px;
+  background: rgb(255, 18, 219);
+  overflow: hidden;
+}
+#ball {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  background-color: rgb(255, 204, 0);
+  border-radius: 50%;
+  animation: Rebonds 3s ease-in-out infinite;
+}
+
+@keyframes Rebonds {
+  0%   { transform: translate(-50%, 0); }
+  25%  { transform: translate(-50%, 180px); }
+  45%  { transform: translate(-50%, 80px); }
+  60%  { transform: translate(-50%, 180px); }
+  72%  { transform: translate(-50%, 130px); }
+  82%  { transform: translate(-50%, 180px); }
+  90%  { transform: translate(-50%, 160px); }
+  100% { transform: translate(-50%, 180px); }
+}
+/* === 4. LOADER === */
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  margin-top: 40px;
+}
+.cercle {
+  width: 60px;
+  height: 60px;
+  border: 1px solid black;
+  border-radius: 50%;
+  background-color: grey;
+  animation: loader 3s infinite ease-in-out;
+  margin-left: -1px;
+}
+
+.cercle:nth-child(1) { animation-delay: 0s; }
+.cercle:nth-child(2) { animation-delay: 1s; }
+.cercle:nth-child(3) { animation-delay: 2s; }
+
+@keyframes loader {
+  0% { background-color: grey; }
+  50% { background-color: white; }
+  100% { background-color: black; }
+}
